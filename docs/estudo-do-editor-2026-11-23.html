@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo: como o Samuel trabalha no Editor de Impressão</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem;
+  color: #1c1c1e; background: #fdfdfc;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.4em 0 .6em; padding-top: .8em;
+     border-top: 1px solid #e6e4e0; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 .4em; }
+h1 + p, h2 + p { margin-top: .4em; }
+p, li { margin: 0 0 .9em; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 640; }
+code {
+  font: .88em ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #f1efec; padding: .12em .35em; border-radius: 4px;
+}
+pre {
+  background: #f1efec; padding: 1em 1.1em; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 1.2em 0; padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid #c9c5be; color: #55524d;
+}
+table {
+  border-collapse: collapse; width: 100%; margin: 1.2em 0;
+  font-size: .95rem; display: block; overflow-x: auto;
+}
+th, td { padding: .5em .8em; text-align: left; border-bottom: 1px solid #e6e4e0; }
+th { font-weight: 620; background: #f7f5f2; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 1em 0;
+      border: 1px solid #e6e4e0; }
+hr { border: none; border-top: 1px solid #e6e4e0; margin: 2.5em 0; }
+.rodape { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #e6e4e0;
+          font-size: .85rem; color: #86827c; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e6e3; background: #1a1917; }
+  h2 { border-top-color: #35332f; }
+  code, pre, th { background: #262421; }
+  th, td { border-bottom-color: #35332f; }
+  blockquote { border-left-color: #4a4741; color: #b0aca6; }
+  img { border-color: #35332f; }
+  .rodape { border-top-color: #35332f; color: #7d7973; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  h2 { page-break-after: avoid; }
+  table, img { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1>Estudo: como o Samuel trabalha no Editor de Impressão</h1>
+<p>Feito em 23/11/2026, numa conversa do Buscador e Baixador, a pedido do Samuel: "faça o estudo do projeto do editor e como eu estou fazendo as coisas lá [...] só não pode apagar nada nem alterar nada [...] coloque um agente para estudar isso". Um agente só de leitura estudou o Editor (<code>D:\programas\EditorImpressao</code>) e as configurações do Claude no PC. Nada foi criado, mudado ou apagado lá.</p>
+<p>Para que serve: base para montar um modelo de trabalho para todos os projetos do Samuel. Pedido dele: "faça alguma especie de prompt ou listagem ou claude md que eu possa replicar o modo como eu programo no editor de impressão em todos os meus projetos de programação." <strong>O modelo ainda não foi feito.</strong></p>
+<h2>Resumo em uma página</h2>
+<ol>
+<li><strong>As regras ficam no CLAUDE.md</strong>, que abre com "Leia primeiro, nesta ordem" (Livro de decisões → Estado atual → Plano). Cada regra tem data, a frase do Samuel e o defeito que a originou.</li>
+<li><strong>Livro de decisões:</strong> toda decisão com as palavras exatas dele, o que quer dizer na prática, onde toca, situação (feita / pela metade / não feita), dono e um teste que prova.</li>
+<li><strong>Plano:</strong> fases, Lista de bugs, Lista de espera (ideias para depois) e Registro de mudanças. Só ele muda e só ele marca "aprovado". O <strong>Estado atual</strong> é uma caixa curta no topo.</li>
+<li><strong>Histórico (handoff)</strong> em "partes", uma por checkpoint, a mais nova em cima, sempre com as mesmas seções.</li>
+<li><strong>Checkpoint</strong> com receita fixa de 9 passos; no fim, um agente novo confere se o histórico bate com o que aconteceu.</li>
+<li><strong>Abertura de conversa</strong> pelo <code>/projeto</code>: recibo do que foi lido, lista numerada por etapas, "(agente pode fazer)".</li>
+<li><strong>Memória do projeto</strong> por assunto: índice, ficha por item, linha do tempo, lições, "jeito do Samuel".</li>
+<li><strong>Agentes sob uma gerente:</strong> a conversa com ele divide o trabalho e não programa; implementador, verificador, pesquisador, layout; agente não abre agente; quem confere nunca é quem construiu; folha "onde parei" salva a cada passo.</li>
+<li><strong>Testes:</strong> o da máquina o Claude decide; o de olho, o Samuel decide. Só "pronto para conferir", nunca "aprovado". Todo conserto ganha teste que falha no código antigo.</li>
+<li><strong>Relatórios em 3 formatos</strong> (.md, .html, .pdf), porque ele não abre .md.</li>
+<li><strong>Central de decisões:</strong> página onde ele responde; a gerente responde na própria página; resposta antiga nunca se apaga.</li>
+<li><strong>Como falar com ele:</strong> 10 regras tiradas de 106 "não entendi" (começar pelo que é e onde fica, sem palavra de dentro, print que prova, curto).</li>
+<li><strong>Anti-gambiarra:</strong> uma coisa, uma regra, um lugar só no código; nada dado como feito sem conferir.</li>
+<li><strong>Apagar arquivo:</strong> fora do projeto, nada sem perguntar (origem: um agente apagou <code>D:\d</code> inteira).</li>
+</ol>
+<p><strong>O que pesou demais (o modelo novo deve evitar):</strong> documentos gigantes (Livro 617 KB, Plano 395 KB, histórico 784 KB); cópias que se desencontram; a mesma regra escrita em cinco lugares; regras empilhadas por data que se contradizem; os agentes do Editor aparecem em todos os projetos (a pasta de agentes do Claude é um atalho para a do Editor); processo pesado.</p>
+<p><strong>Aviso de segurança:</strong> o arquivo <code>C:\Users\fotog\.claude\settings.json</code> tem uma senha de acesso (Epidemic Sound) escrita às claras. Nunca copiar esse arquivo para modelo nem para o GitHub.</p>
+<hr />
+<h2>Estudo completo (texto do agente)</h2>
+<p><strong>Dois avisos antes de tudo:</strong>
+1. <strong>A cópia que vale nem sempre é a da pasta principal.</strong> O Livro de decisões no ramo <code>fase-1</code> (<code>D:\programas\EditorImpressao\docs\plano\DECISOES.md</code>) para na D-480 (26/10). A versão atual (até D-829, 617 KB) está no ramo <code>obra-2026-10-26</code> e na cópia do Samuel <code>D:\programas\EditorImpressao-arquivos\plano-24-09-2026\DECISOES.md</code>. O mesmo vale para <code>tests/test_decisoes*.py</code> (64 arquivos), o pacote <code>regras_dos_agentes/</code> e <code>memoria/catalogo-de-erros.md</code>: só no ramo <code>obra-2026-10-26</code>. O workflow do GitHub está só no ramo <code>claude/list-server-files-gkos8v</code>.
+2. <strong>A pasta de memória do Claude do Editor (<code>C:\Users\fotog\.claude\projects\d--programas-EditorImpressao\memory\</code>) estava vazia no dia do estudo.</strong> As memórias de verdade estão em três outras pastas (ver A.12).</p>
+<h3>A. Mapa dos mecanismos</h3>
+<p><strong>A.1 CLAUDE.md do projeto — genérico na estrutura, específico no conteúdo.</strong> <code>D:\programas\EditorImpressao\CLAUDE.md</code> (71 KB, 859 linhas). Abre com "Leia primeiro, nesta ordem": 0 Livro de decisões → 1 Estado atual → 2 Plano ("Ele manda") → 3 o próprio CLAUDE.md ("o que ele disser em contrário ao plano, vale o plano"). Seções: §1 O que é e para quem · §2 Como trabalhar comigo (inclui relatórios em 3 formatos) · §3 Regras técnicas que não se negociam ("cada uma é cicatriz") · §4 Testes (4.1 a 4.10) · §5 Protocolo de mudança de imagem · §6 Fronteira de autonomia · §7 Onde ficam as coisas · §8 Ciclo de uma mudança · §9 O que já se sabe que está errado · §10 Como o projeto trabalha agora (gerente + agentes) · §11 Livro de decisões (13 regras). Padrão de cada regra: título com data e citação literal; depois "O que aconteceu", "Na prática", "Por que existe".</p>
+<p><strong>A.2 Livro de decisões — genérico.</strong> <code>docs/plano/DECISOES.md</code> (+ cópia do Samuel). Tabela de 9 colunas: <code>Nº | Data | Palavras do Samuel | O que quer dizer na prática | Toca em | Prova (comportamento) | Situação | Dono | Fonte</code>. Situação: construída / pela metade / não construída / a conferir / substituída por D-xxx. No fim: "Sem dono", "Consertos esperando o olho do Samuel", "Contradições", "Perguntas sem resposta". Regras (§11.1–11.7): decisão nova entra na hora; nenhuma sem dono; todo pedido a agente leva as decisões tocadas; cada decisão tem prova em <code>tests/test_decisoes.py</code>; quem confere nunca é quem construiu; na dúvida, parar e perguntar; "só o que ele mandou"; contradição → vale a mais recente. Origem (26/10): "Isso tinha sido uma coisa falada expliccitamente [...] isso foi uma grande alucinação".</p>
+<p><strong>A.3 Plano, Estado atual, Registro de mudanças, Lista de bugs, Lista de espera — genérico.</strong> <code>docs/plano/PLANO-DEFINITIVO.md</code> (395 KB): §1 regras do plano (uma fase por vez; ideia nova → Lista de espera; "Só o Samuel muda este plano"; <code>[x]</code> aprovado / <code>[~]</code> melhorar / <code>[-]</code> descartado; regra 7: "Toda decisão tomada em qualquer conversa vira documento no projeto. As conversas não enxergam umas às outras"); §4 Fases; §5 Lista de bugs <code>Data | Bug | Onde | Print</code>; §6 Lista de espera <code>Data | Ideia | Quem pediu | Fase sugerida</code>; §7 Registro de mudanças <code>Data | O que mudou | Por quê | Aprovado por</code>. <code>docs/plano/ESTADO-ATUAL.md</code>: caixa "Onde o projeto está em <data> (vale sobre tudo abaixo)", 5–10 linhas; caixas antigas embaixo marcadas "já superado". Bug que impede a tarefa: conserta na hora; que não impede: Lista de bugs.</p>
+<p><strong>A.4 Handoff / histórico — genérico.</strong> <code>historico/Editor de Impressao - resumo para o Claude.md</code> (784 KB). PARTES negativas da mais nova para a mais antiga, cada uma "(leia isto primeiro)"; PARTE 0–5 = fundo (quem está envolvido, pedidos palavra por palavra); apêndices = especificação. Seções de uma PARTE recente: 0 Para recomeçar · 1 Trabalhos pelo git · 2 Falas do Samuel e destino de cada uma · 3 Prova · 4 Decisões · 5 Perguntas em aberto · 6 Próxima prova · 7 O que mudou no PC · 8 Erros da gerente · 9 Pendências da gerente · 10 Central e testes · 11 Descobertas · 12 Próximo passo. Só se atualiza quando o Samuel pede.</p>
+<p><strong>A.5 /checkpoint — genérico (comando global).</strong> <code>C:\Users\fotog\.claude\commands\checkpoint.md</code>. (1) achar o handoff e todos os lugares de memória; hora do último commit "Checkpoint"; (2) juntar fontes: falas via <code>falas_da_conversa.py --todas --desde &lt;UTC&gt;</code> com o destino de cada fala; estado pelo git ("se o texto e o git discordarem, vale o git"); ler a Central; (3) separar o que ele disse do que a gerente sugeriu; (4) atualizar o handoff com seções fixas; (5) atualizar memória, Livro, Plano, Estado atual, Central; (6) <strong>agente separado de memória limpa confere o handoff contra falas e git</strong>; (7) testes; (8) git status, commit "Checkpoint", push; (9) resumir e perguntar se falta algo antes de dizer que pode limpar. Origem (07/11): checkpoint "de memória, logo depois de a conversa ser resumida" que esqueceu 7 respostas; "Temos que incrementar então o comando checkpoint para ele não errar".</p>
+<p><strong>A.6 /projeto — genérico.</strong> <code>C:\Users\fotog\.claude\commands\projeto.md</code> + registro <code>D:\programas\projetos-registro.json</code> (a descrição do comando aponta para <code>~/.claude/...</code>, incoerência). Ler registro; perguntar projeto; ler CLAUDE.md inteiro e o "Leia primeiro" (até ~60 KB inteiro; maior, por partes); agentes e <code>memoria/INDICE.md</code>; PARTE nova do handoff e Central; <code>falas_da_conversa.py</code> desde o último checkpoint ("o git manda sobre o texto"); recibo de leitura; lista numerada por etapas com "(agente pode fazer)"; "teste - N" = explique o item N; marcar não é começar.</p>
+<p><strong>A.7 Memória do projeto (<code>memoria/</code>) — genérico na forma.</strong> <code>INDICE.md</code> ("Vai trabalhar em… → Leia"); ficha por item (<code>itens/2.2.md</code>: Situação · O que vale hoje · Mudou em · Tentado e descartado · Ramos e commits · Testes · De onde veio); <code>LINHA-DO-TEMPO.md</code>; <code>licoes.md</code> (erro → regra); <code>geral/jeito-do-samuel.md</code>, <code>regras-de-trabalho.md</code>, <code>perguntas-abertas.md</code>; <code>ramos.md</code>, <code>bugs.md</code>, <code>mapa-do-codigo.md</code>, <code>pedidos.md</code>; <code>conferir_memoria.py</code>. "O plano manda… a memória organiza e aponta, nunca contradiz." Recados de outras janelas em <code>memoria/recados/</code>.</p>
+<p><strong>A.8 Agentes — papéis específicos, regras comuns genéricas.</strong> <code>.claude\agents\implementador.md</code>, <code>verificador.md</code>, <code>pesquisador.md</code>, <code>layout.md</code>. <strong><code>C:\Users\fotog\.claude\agents</code> é um atalho para a pasta de agentes do Editor</strong>: esses 4 aparecem em todos os projetos do PC. Comum aos 4: sem a ferramenta de abrir agente; "Leia antes de qualquer coisa"; "O que você faz / nunca faz"; "Como entregar"; o mesmo bloco de apagar arquivos colado nos 4; blocos datados no fim ("vale sobre o que estiver diferente acima"). Gerente x agentes: a conversa com o Samuel é a gerente, não escreve código; agentes entregam à gerente; agente não abre agente (no máximo 2). ONDE-PAREI por agente, com commit e push a cada passo; desde a D-792 é também formulário da entrega (F1–F23). Uma cópia (worktree) e um ramo por frente; só a gerente junta (~200 pastas em <code>.claude\worktrees\</code>). No ramo obra: pacote <code>regras_dos_agentes/</code> (regras por etiqueta, "porteiro", formulário, gancho antes do commit). Papéis só em regra: "quem tenta quebrar" (D-775) e "escritor novo" (D-815). Catálogo dos erros em famílias (D-803).</p>
+<p><strong>A.9 Testes — princípios genéricos, ferramentas específicas.</strong> Máquina x olho (§4.1–4.2); regra de ouro: só "PRONTO PARA CONFERIR", nunca "APROVADO" (origem: "57+ commits… zero itens aprovados por mim", "10 de 10 corretas" com seis erradas). Teste de reversão (§4.7). Provas de decisão em <code>tests/test_decisoes*.py</code> ("aparência não conta"). Nunca mudar teste antigo para passar (§11.8). GitHub "Testes no Windows" (suíte em 5 máquinas, botões, prints, porteiro, velocidade). Skill <code>conferir-testes-visuais</code>: abrir todas as imagens, nada de veredito por porcentagem.</p>
+<p><strong>A.10 Relatórios em 3 formatos — genérico.</strong> <code>relatorio.py</code>, <code>gravar(texto, destino)</code> → <code>.md</code>, <code>.html</code>, <code>.pdf</code>. "O Samuel não abre <code>.md</code> — o Acrobat recusa."</p>
+<p><strong>A.11 Central de decisões — ideia genérica, montagem específica.</strong> Página do claude.ai com banco (abas Decidir agora, Conferência, Respostas, Quadro dos trabalhos, Etapas, Agentes, Defeitos, Velocidade, Ordens e ideias). Circulação: agente escreve a pergunta no ONDE-PAREI (não grava na Central) → gerente confere a lista do §11.13 e publica, avisa no celular e abre no navegador → ele responde (comentário vale como resposta) → gerente responde na página (<code>gerente</code>, <code>gerenteEm</code>, <code>lida</code>); <code>reabrir</code> guarda a antiga em <code>anteriores</code> → "Ainda não entendi" conta como respondido enquanto a gerente explica → ao abrir cada conversa, ler <code>ordens</code>, <code>testes</code>, <code>ideias</code>, <code>config</code>. Fonte local <code>docs/plano/central/fonte.json</code> + <code>para_a_central.py</code>. Modelo de print: faixas azul ANTES / laranja jeito antigo / verde jeito novo, as mesmas páginas, alvo circulado em vermelho. Origem (21/10): "tem que ser como uma central de decições, para tornar as coisas mais rapidas e mais faceis".</p>
+<p><strong>A.12 Como falar com o Samuel — genérico (§2 e §11.13).</strong> §2: não recomeçar do zero; uma mudança por vez; planejar antes de codar; português sem jargão, "o número vem depois da frase"; claro e direto, no máximo uma pergunta, de preferência sim/não com a sugestão feita; honesto; não inventar. §11.13 (de 106 "não entendi" e 176 comentários): (1) comece pelo que é e onde fica; (2) nenhuma palavra de dentro; (3) print que prova; (4) caso real, print conferido; (5) caminho e se é defeito ou escolha; (6) "O que você escolhe" e o que muda em cada opção; (7) curto, responde o que ele perguntou; (8) se ele continua no controle, onde e quando aparece; (9) de onde veio e como outros programas fazem; (10) situação de agora, sem repetir pergunta respondida. Depois de "não entendi": mudar o jeito; duas vezes → perguntar qual parte. Memórias do Claude ficam em três pastas, conforme a pasta em que o Claude abre: <code>C--Users-fotog\memory\</code> (23 fichas), <code>d--programas\memory\</code> (10), <code>C--WINDOWS-system32\memory\</code> (14).</p>
+<p><strong>A.13 Anti-gambiarra (§11.12) — genérica.</strong> Uma coisa, uma regra, um lugar só no código. Antes de mexer: causa, função que decide, todos os caminhos que chegam nela, se cada um usa essa função. Entrega: lista "caminho → função" + teste que cobra o mesmo resultado em todos. Ampliada em 18/11 a todo código: uma peça só para falar com o mundo de fora; nada dado como feito sem conferir; lista das falhas antes de escrever; teste com peça de mentira não prova; gerente não aceita "pronto" sem prova; ler a documentação da peça de fora antes de usar. Origem: "Isso me faz parecer que você está fazendo gambiarra no codigo" · "não faça mais nada escodindo ou de mentira".</p>
+<p><strong>A.14 Apagar arquivo — genérica.</strong> Fora do projeto, nada sem perguntar (o agente relata à gerente); dentro, só o que o agente criou naquela tarefa; listar antes; em atalho de pasta, remover só o atalho. Origem: 29/09, um agente apagou <code>D:\d</code>.</p>
+<p><strong>A.15 Ganchos (hooks) — genérico e simples.</strong> <code>C:\Users\fotog\.claude\settings.json</code>: só avisos "Sua vez" / "Claude precisa de voce" (<code>notificar.ps1</code>) e a linha de status. O Editor não tem <code>settings.json</code> próprio; o gancho de regra é o <code>ganchos/pre-commit</code> do ramo obra. <strong>Esse settings.json tem uma senha de acesso em texto aberto (servidor do Epidemic Sound): não copiar para modelo nenhum.</strong></p>
+<h3>B. Como as peças se ligam</h3>
+<p><strong>Ciclo de uma tarefa:</strong> (1) ele pede no chat ou na Central; a gerente procura no Livro; decisão nova entra no Livro e no Registro na hora → (2) organizar não é executar: mostrar a lista e esperar o "sim" → (3) pedido ao agente: ler o arquivo dele, o CLAUDE.md e o índice da memória; decisões tocadas com as palavras dele; "não abra outros agentes"; ramo e cópia próprios → (4) no ONDE-PAREI, antes de mexer: decisões a cumprir, o que já está escolhido e testado, como fica para quem usa, causa e caminhos, o que pode falhar → (5) uma mudança, commit e push a cada passo, teste de reversão, GitHub; pergunta vai à Central na hora → (6) um agente novo tenta quebrar → (7) verificador que não construiu confere com o Livro, abre todas as imagens, relatório em 3 formatos, "PRONTO PARA CONFERIR" → (8) prova à vista ou Central; <strong>ele</strong> marca → (9) suíte no PC e juntar; commit com o defeito por extenso.</p>
+<p><strong>Ciclo de uma conversa:</strong> abrir com <code>/projeto</code> (recibo + lista numerada) → trabalhar uma coisa por vez, testando antes da próxima → <code>/checkpoint</code> quando ele pede, com agente que confere, commit e push, e ele confirma antes de limpar.</p>
+<h3>C. Universal x só do Editor</h3>
+<p><strong>Universal:</strong> CLAUDE.md com "Leia primeiro" e ordem de quem manda; regras com data, frase e porquê · Livro de decisões · Plano com Lista de bugs, Lista de espera e Registro; só ele muda; <code>[x]/[~]/[-]</code> · Estado atual curto no topo · handoff em partes com seções fixas · <code>/checkpoint</code>, <code>/projeto</code>, <code>falas_da_conversa.py</code>, recibo, lista numerada · memória do projeto · gerente x agentes; agente não abre agente; ONDE-PAREI; quem confere nunca é quem construiu · máquina x olho; "pronto para conferir"; teste de reversão; prova por decisão; não mudar teste antigo · relatório em 3 formatos · §2 e §11.13 (como falar), §11.12 (anti-gambiarra), apagar arquivo, aviso "Sua vez" · "sempre se deve se ver se é a coisa mais simples, ou melhor de se fazer" (D-819).</p>
+<p><strong>Só do Editor:</strong> PySide6, QThread, uma página por vez na memória, nada de IA que desenha pixel, Python 3.14, GTX 1650 · filtros, gabarito de páginas, caminho dividir → endireitar → cortar → filtro, protocolo de imagem, régua <code>avaliar.py</code> · Kaique, ScanTailor, atualizador, testes à distância · fronteira de autonomia com nomes dos filtros; Fases 0–7 · workflow do GitHub com velocidade e prints · conteúdo da Central; os 4 papéis de agente com <code>core/</code> e <code>ui/</code>.</p>
+<h3>D. Pontos de atrito (para o modelo novo evitar)</h3>
+<ol>
+<li>Documentos gigantes (Livro 617 KB, Plano 395 KB, handoff 784 KB, um ONDE-PAREI de 163 KB); linhas de tabela de 3 a 6,6 mil caracteres.</li>
+<li>Cópias que divergem (Livro no <code>fase-1</code> em D-480 x cópia do Samuel e ramo obra em D-829), contra a regra "as duas nunca ficam diferentes".</li>
+<li>A mesma regra em vários lugares (CLAUDE.md, os 4 agentes, memória, memórias do Claude, Livro) — o que a própria regra anti-gambiarra condena.</li>
+<li>Regras empilhadas por data ("vale sobre o que estiver diferente acima"): o texto de cima fica velho; o Livro já registra contradições ("uma fase por vez" x D-014; "layout só com plano" x D-436).</li>
+<li>Contradições de ritmo: "ir até o fim" x "organizar não é executar" x "planejar devagar"; "uma coisa e testar" x "obra até o final sem pausas"; limites de agentes diferentes em lugares diferentes.</li>
+<li>Testes "escondido" x "à vista" mudaram várias vezes.</li>
+<li>Memória do Claude espalhada em três pastas.</li>
+<li>Agentes do Editor globais por causa do atalho <code>C:\Users\fotog\.claude\agents</code>.</li>
+<li>Recibo de leitura que não cabe (arquivos grandes demais para "inteiro") — dedução do agente.</li>
+<li>Lixo acumulado: ~200 cópias de trabalho, cópias temporárias, um ONDE-PAREI velho na raiz.</li>
+<li>Peso do processo (4 voltas para 4 consertos, formulário F1–F23, porteiro, quem tenta quebrar). Falas: "não quero passar a mesma coisa que passamos nos últimos 6 dias" (21/11); "porque a regra não funcionou?" · "mas isso não estpa nas regras?" (22/11).</li>
+<li>Pequenas inconsistências: descrição do <code>/projeto</code> com o registro no lugar errado; <code>montar_provas_exemplo.py</code> fora da pasta citada; links fixos da Central e do GitHub repetidos em vários arquivos.</li>
+</ol>
+<p><strong>Sobre o Buscador e Baixador:</strong> o CLAUDE.md dele tem 22 KB e já traz protocolo de decisões (2–3 opções + recomendação + esperar), plan mode no começo de fase, trecho sobre o <code>/checkpoint</code> ("só sugira") e commit/push. O HANDOFF.md tem 99 KB, checkpoints por data no topo. Não há <code>.claude\</code> nem Livro de decisões.</p>
+<h3>E. O que o agente não leu, ou leu só em parte</h3>
+<p>DECISOES, PLANO e handoff: só a lista de seções, o começo e amostras. memoria/: INDICE, recados e uma ficha inteiros; o resto só títulos. Agentes: implementador e verificador inteiros; pesquisador e layout até ~80 linhas. Ramo obra: só o topo de <code>regras_dos_agentes/</code>, títulos do catálogo de erros, começo de <code>test_decisoes.py</code>. Workflow do GitHub: 80 linhas. ESTADO-ATUAL: 30 linhas. <strong>A página da Central não foi lida</strong> (fica no claude.ai). Conversas: nenhuma inteira; falas de 6 conversas (26/10 a 22/11) e busca por palavras-chave; setembro não. Não existem: <code>C:\Users\fotog\.claude\CLAUDE.md</code> global, skills globais <code>projeto</code>/<code>checkpoint</code> (são comandos em <code>commands\</code>), <code>.github\</code> na pasta principal.</p>
+<hr />
+<h2>Anexo: anotações da conversa de 23/11/2026 (Buscador e Baixador)</h2>
+<p>Registro do que o Samuel disse nesta conversa, para não se perder. Não é plano.</p>
+<ul>
+<li>Gallica, lista completa (934.581): "fica anotado para gerar essa lista depois".</li>
+<li>Tela do app: "eu não gostei do layout, tem que ser descutido ainda, e nem gostei que ele abre em html, isso tem que ser descutido."</li>
+<li>Gallica "Outros": "Isso vai ser descutido ainda". Planilha final da Gallica: "Agora não."</li>
+<li>Registro das decisões tomadas em nome dele no motor de tarefas (<code>.superpowers/sdd/</code>): "Não apaga".</li>
+<li>Testes no PC (login QR do Telegram no app, acertar relógio, mapeamento real): "esse é o passo mais importante".</li>
+<li>Regra dos sites (escolheu a opção <strong>A</strong>): site que permite robôs continua liberado; site que proíbe só entra com autorização escrita do dono. O disfarce contra conferência anti-robô continua proibido. Código ainda não mudado.</li>
+<li>Pediu o modelo para todos os projetos (frase no topo deste arquivo).</li>
+</ul>
+<p>Em aberto, esperando ele: o relatório de pesquisa e os PDFs do livro das Profecias (sugestão: levar o relatório e o <code>Profecias_Volume1_PROTOTIPO.pdf</code> ao projeto do livro; os outros 3 já são cópias idênticas lá); peça genérica para sites (portas padrão OAI-PMH/SRU/IIIF + leitor genérico); opções de IA no Catalogar (A sem IA · B IA pequena de texto · C IA que lê imagem · D Claude por lote; sugestão A + D, testar B em 50 livros); Biblioteca Digital (quais pastas e o que já avançou); juntar o ramo de trabalho na versão principal.</p>
+<p class="rodape">Editor de Impressão &middot; gerado em 27/11/2026 às 12:40</p>
+</body>
+</html>
